@@ -1,0 +1,19 @@
+{
+  "name": "兵法·兴师 | 3A 秦汉立体即时沙盘战争策略",
+  "short_name": "兵法·兴师",
+  "description": "融合立体即时沙盘、兵马俑模块化千人同屏、程序化无限山河、三层战争迷雾与君臣归心博弈的中国古代战争策略手游。",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0e0c0a",
+  "theme_color": "#120f0c",
+  "categories": ["games", "strategy"],
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

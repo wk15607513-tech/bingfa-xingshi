@@ -1,0 +1,1183 @@
+/* ============================================================================
+   《兵法·兴师》3A 旗舰级 UI 设计系统
+   美术对标：《全面战争：三国》汉风漆器青铜篆刻 × 《王于兴师》清爽即时微操沙盘
+   色彩系统：玄墨底衬 (#0f0d0b) · 鎏金青铜 (#d9ab54) · 汉漆朱砂 (#b33429) · 翡翠玉青 (#3ea882)
+   ============================================================================ */
+
+:root {
+  --ink-900: rgba(13, 11, 9, 0.90);
+  --ink-800: rgba(20, 17, 14, 0.84);
+  --ink-700: rgba(31, 26, 20, 0.88);
+  --panel-grad-top: rgba(24, 20, 16, 0.90);
+  --panel-grad-bot: rgba(13, 11, 9, 0.93);
+  --topbar-grad: linear-gradient(180deg, rgba(12, 10, 8, 0.96) 0%, rgba(18, 15, 11, 0.90) 84%, rgba(18, 15, 11, 0) 100%);
+  --btn-grad: linear-gradient(180deg, rgba(58, 46, 32, 0.92) 0%, rgba(28, 22, 16, 0.96) 100%);
+  --btn-hover-grad: linear-gradient(180deg, rgba(84, 65, 40, 0.96) 0%, rgba(40, 31, 20, 0.98) 100%);
+  --bronze-line: rgba(212, 168, 88, 0.34);
+  --bronze-bright: rgba(242, 202, 118, 0.78);
+  --gold: #e6ba60;
+  --gold-light: #fae4a8;
+  --crimson: #c43c30;
+  --crimson-bright: #f26457;
+  --jade: #42b88d;
+  --parchment: #f3e6ca;
+  --muted: #ab9e84;
+  --shadow-deep: 0 14px 36px rgba(0, 0, 0, 0.72);
+}
+
+/* 方案二：《全面战争：三国》宣纸工笔水墨风 */
+:root[data-theme="tw3k_ink"] {
+  --panel-grad-top: rgba(235, 224, 198, 0.94);
+  --panel-grad-bot: rgba(214, 198, 164, 0.96);
+  --topbar-grad: linear-gradient(180deg, rgba(232, 220, 194, 0.97) 0%, rgba(212, 196, 164, 0.92) 86%, rgba(212, 196, 164, 0) 100%);
+  --btn-grad: linear-gradient(180deg, rgba(246, 237, 216, 0.96) 0%, rgba(218, 202, 168, 0.98) 100%);
+  --btn-hover-grad: linear-gradient(180deg, #fff7e2 0%, #e4cfa0 100%);
+  --bronze-line: rgba(112, 78, 38, 0.48);
+  --bronze-bright: rgba(158, 52, 38, 0.85);
+  --gold: #9c3426;
+  --gold-light: #7c2419;
+  --parchment: #241b14;
+  --muted: #614e3a;
+  --jade: #1e6e4f;
+  --shadow-deep: 0 10px 28px rgba(18, 12, 6, 0.42);
+}
+
+:root[data-theme="tw3k_ink"] .res-bar,
+:root[data-theme="tw3k_ink"] .prestige-pill,
+:root[data-theme="tw3k_ink"] .tactical-tip-pill {
+  background: rgba(240, 229, 204, 0.92);
+  color: #241b14;
+}
+
+:root[data-theme="tw3k_ink"] .res-val,
+:root[data-theme="tw3k_ink"] .commander-name {
+  color: #1f160f;
+}
+
+:root[data-theme="tw3k_ink"] .tactical-deck,
+:root[data-theme="tw3k_ink"] .modal-window {
+  background: linear-gradient(180deg, rgba(238, 227, 201, 0.97) 0%, rgba(216, 201, 168, 0.98) 100%);
+}
+
+:root[data-theme="tw3k_ink"] .sub-card,
+:root[data-theme="tw3k_ink"] .formula-box {
+  background: rgba(248, 240, 222, 0.88);
+  color: #2b2016;
+}
+
+:root[data-theme="tw3k_ink"] .status-chip {
+  background: rgba(112, 78, 38, 0.16);
+  color: #4a3520;
+  border: 1px solid rgba(112, 78, 38, 0.3);
+}
+
+/* 方案三：《大秦帝国》赤金玉玺宫廷厚重风 */
+:root[data-theme="qin_imperial"] {
+  --panel-grad-top: rgba(48, 15, 13, 0.93);
+  --panel-grad-bot: rgba(22, 8, 7, 0.96);
+  --topbar-grad: linear-gradient(180deg, rgba(44, 12, 10, 0.97) 0%, rgba(26, 8, 7, 0.92) 86%, rgba(26, 8, 7, 0) 100%);
+  --btn-grad: linear-gradient(180deg, rgba(92, 26, 22, 0.94) 0%, rgba(48, 14, 12, 0.98) 100%);
+  --btn-hover-grad: linear-gradient(180deg, rgba(132, 38, 30, 0.96) 0%, rgba(68, 19, 15, 0.98) 100%);
+  --bronze-line: rgba(240, 190, 88, 0.48);
+  --bronze-bright: rgba(255, 218, 122, 0.92);
+  --gold: #f5c65c;
+  --gold-light: #ffecad;
+  --parchment: #fff2d6;
+  --muted: #d1a996;
+}
+
+/* 方案四：《千里江山图》青绿翡翠水墨雅致风 */
+:root[data-theme="jade_celadon"] {
+  --panel-grad-top: rgba(14, 34, 32, 0.91);
+  --panel-grad-bot: rgba(9, 21, 20, 0.95);
+  --topbar-grad: linear-gradient(180deg, rgba(11, 29, 27, 0.96) 0%, rgba(12, 28, 27, 0.88) 86%, rgba(12, 28, 27, 0) 100%);
+  --btn-grad: linear-gradient(180deg, rgba(24, 62, 56, 0.92) 0%, rgba(13, 35, 32, 0.96) 100%);
+  --btn-hover-grad: linear-gradient(180deg, rgba(36, 88, 78, 0.96) 0%, rgba(18, 48, 43, 0.98) 100%);
+  --bronze-line: rgba(116, 212, 180, 0.36);
+  --bronze-bright: rgba(228, 200, 122, 0.84);
+  --gold: #7ce3bf;
+  --gold-light: #f0dfaa;
+  --parchment: #e8f5ef;
+  --muted: #8eb8ab;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0c0a08;
+  color: var(--parchment);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 13px;
+}
+
+#viewport-root,
+#tactical-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#tactical-overlay {
+  pointer-events: none;
+  z-index: 5;
+}
+
+#hud-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+#modal-root {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+#toast-root {
+  position: fixed;
+  top: 102px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  z-index: 50;
+  pointer-events: none;
+  max-width: min(560px, 92vw);
+}
+
+.svg-ico {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.serif-title {
+  font-family: "STKaiti", "KaiTi", "Songti SC", "SimSun", serif;
+  letter-spacing: 0.08em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3A 汉风青铜镶金面板（带四角鎏金折角装饰线） */
+.imperial-panel {
+  pointer-events: auto;
+  position: relative;
+  background: linear-gradient(180deg, var(--panel-grad-top) 0%, var(--panel-grad-bot) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--bronze-line);
+  border-radius: 6px;
+  box-shadow: var(--shadow-deep), inset 0 1px 0 rgba(250, 224, 158, 0.16), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+}
+
+.imperial-panel::before,
+.imperial-panel::after {
+  content: "";
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  border-color: var(--gold);
+  opacity: 0.75;
+}
+
+.imperial-panel::before {
+  top: -1px;
+  left: -1px;
+  border-top: 2px solid var(--gold);
+  border-left: 2px solid var(--gold);
+  border-top-left-radius: 5px;
+}
+
+.imperial-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 2px solid var(--gold);
+  border-right: 2px solid var(--gold);
+  border-bottom-right-radius: 5px;
+}
+
+/* ============================================================================
+   顶部玄金玉带栏（对标《全面战争：三国》与《王于兴师》极简顶栏）
+   ============================================================================ */
+.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+  background: var(--topbar-grad);
+  border-bottom: 1px solid var(--bronze-line);
+  z-index: 20;
+}
+
+.hud-top::-webkit-scrollbar {
+  display: none;
+}
+
+.dynasty-brand,
+.res-bar,
+.top-right-tools {
+  flex-shrink: 0;
+}
+
+.dynasty-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cinnabar-seal {
+  width: 34px;
+  height: 34px;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #b83327 0%, #6e1812 100%);
+  border: 1.5px solid #f0c978;
+  box-shadow: 0 2px 12px rgba(184, 51, 39, 0.55), inset 0 0 6px rgba(0, 0, 0, 0.45);
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  font-weight: 800;
+  color: #fff3d4;
+}
+
+.res-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background: rgba(12, 10, 8, 0.72);
+  border: 1px solid rgba(212, 168, 88, 0.28);
+  border-radius: 999px;
+}
+
+.res-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-right: 1px solid rgba(212, 168, 88, 0.16);
+  white-space: nowrap;
+}
+
+.res-item:last-child {
+  border-right: none;
+}
+
+.hud-top button {
+  white-space: nowrap;
+}
+
+@media (max-width: 1220px) {
+  .res-rate,
+  .dynasty-brand .tabular,
+  .prestige-track {
+    display: none;
+  }
+  .res-item {
+    padding: 2px 5px;
+  }
+  .hud-top {
+    gap: 4px;
+    padding: 0 6px;
+  }
+  .btn-imperial.sm {
+    padding: 3px 6px;
+    font-size: 10.5px;
+  }
+}
+
+.res-ico {
+  color: var(--gold);
+  display: grid;
+  place-items: center;
+}
+
+.res-ico.iron { color: #9bc4df; }
+.res-ico.wood { color: #c79a63; }
+.res-ico.stone { color: #bfb9ad; }
+
+.res-val {
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff6e0;
+}
+
+.res-rate {
+  font-size: 10px;
+  color: var(--jade);
+  opacity: 0.92;
+}
+
+.res-rate.neg {
+  color: var(--crimson-bright);
+  font-weight: 700;
+}
+
+.prestige-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(15, 13, 10, 0.76);
+  border: 1px solid rgba(212, 168, 88, 0.32);
+  cursor: pointer;
+  transition: border-color 0.18s ease;
+}
+
+.prestige-pill:hover {
+  border-color: var(--bronze-bright);
+}
+
+.prestige-track {
+  width: 66px;
+  height: 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #b83227 0%, #574e43 50%, #3aa37b 100%);
+  position: relative;
+}
+
+.prestige-pin {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 13px;
+  border-radius: 2px;
+  background: #fff7df;
+  box-shadow: 0 0 8px #ffd56b;
+  transform: translateX(-50%);
+}
+
+.notorious-tag {
+  background: linear-gradient(180deg, #cf3c2e, #851e15);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid #ff9d91;
+  animation: pulseGlow 1.5s infinite;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 2px rgba(255, 92, 74, 0.35); }
+  50% { box-shadow: 0 0 12px rgba(255, 92, 74, 0.9); }
+}
+
+.top-right-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* 通用青铜按钮系统 */
+.btn-imperial {
+  pointer-events: auto;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--parchment);
+  background: var(--btn-grad);
+  border: 1px solid var(--bronze-line);
+  box-shadow: inset 0 1px 0 rgba(255, 228, 162, 0.16), 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: all 0.16s ease;
+}
+
+.btn-imperial:hover {
+  border-color: var(--bronze-bright);
+  background: var(--btn-hover-grad);
+  box-shadow: 0 0 12px rgba(230, 186, 96, 0.34), inset 0 1px 0 rgba(255, 240, 195, 0.3);
+}
+
+.btn-imperial.gold,
+.btn-imperial.active {
+  background: linear-gradient(180deg, #dfb156 0%, #9b6c22 100%);
+  color: #161008;
+  border-color: #ffe6a3;
+  font-weight: 700;
+  box-shadow: 0 2px 12px rgba(217, 171, 84, 0.35), inset 0 1px 0 rgba(255, 248, 214, 0.55);
+}
+
+.btn-imperial.crimson {
+  background: linear-gradient(180deg, #b8382c 0%, #6f1c15 100%);
+  border-color: #f08e82;
+  color: #fff3e4;
+}
+
+.btn-imperial.jade {
+  background: linear-gradient(180deg, #2d8a67 0%, #19523c 100%);
+  border-color: #74e0b8;
+  color: #ecfff7;
+}
+
+.btn-imperial.sm {
+  padding: 4px 8px;
+  font-size: 11px;
+}
+
+.btn-imperial.pill {
+  border-radius: 999px;
+}
+
+/* ============================================================================
+   左侧将领军团列阵（工笔肖像圆章 + 精炼兵力/士气/余粮）
+   ============================================================================ */
+.hud-left-rail {
+  position: fixed;
+  top: 68px;
+  left: 14px;
+  width: 244px;
+  max-height: calc(100vh - 196px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  pointer-events: auto;
+  padding-right: 2px;
+}
+
+.hud-left-rail::-webkit-scrollbar {
+  width: 3px;
+}
+
+.hud-left-rail::-webkit-scrollbar-thumb {
+  background: rgba(212, 168, 88, 0.35);
+  border-radius: 3px;
+}
+
+.commander-card {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  border-left: 3px solid rgba(212, 168, 88, 0.55);
+}
+
+.commander-card:hover {
+  border-color: var(--bronze-bright);
+  background: rgba(42, 34, 24, 0.92);
+}
+
+.commander-card.selected {
+  border-color: #ffe28c;
+  border-left-width: 4px;
+  background: linear-gradient(90deg, rgba(78, 56, 26, 0.92) 0%, rgba(22, 18, 13, 0.94) 100%);
+  box-shadow: 0 0 20px rgba(230, 186, 96, 0.28);
+}
+
+.portrait-frame {
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  flex-shrink: 0;
+  position: relative;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.6);
+}
+
+.portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.commander-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.commander-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.commander-name {
+  font-weight: 700;
+  font-size: 13px;
+  color: #fff4da;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status-chip {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ded0b2;
+  white-space: nowrap;
+}
+
+.status-chip.stealth {
+  background: rgba(44, 152, 110, 0.28);
+  color: #79f2be;
+  border: 1px solid rgba(76, 194, 148, 0.45);
+}
+
+.status-chip.combat {
+  background: rgba(196, 60, 48, 0.32);
+  color: #ff9c91;
+  border: 1px solid rgba(242, 100, 87, 0.5);
+}
+
+.status-chip.warn {
+  background: rgba(230, 148, 44, 0.25);
+  color: #ffd382;
+}
+
+.silk-bars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.silk-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+
+.silk-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.silk-fill {
+  height: 100%;
+  border-radius: 2px;
+}
+
+/* ============================================================================
+   底部居中《王于兴师》风格玄金弧形战术指令台
+   ============================================================================ */
+.tactical-deck {
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  transform: none;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 44px;
+  background: linear-gradient(180deg, rgba(28, 22, 16, 0.92) 0%, rgba(13, 11, 9, 0.96) 100%);
+  border: 1.5px solid var(--bronze-bright);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 232, 170, 0.22);
+  pointer-events: auto;
+  max-width: calc(100vw - 380px);
+}
+
+.deck-legion-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-right: 12px;
+  border-right: 1px solid var(--bronze-line);
+}
+
+.formation-wheel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.formation-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 46px;
+  border-radius: 8px;
+  padding: 4px;
+  gap: 2px;
+  font-size: 10.5px;
+}
+
+.strategist-orb {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #d94a38 0%, #8a1d14 68%, #470d09 100%);
+  border: 2px solid #f7d683;
+  box-shadow: 0 0 22px rgba(217, 74, 56, 0.55), inset 0 2px 6px rgba(255, 230, 175, 0.35);
+  color: #fff6df;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 10px;
+  font-weight: 700;
+  transition: all 0.18s ease;
+  flex-shrink: 0;
+}
+
+.strategist-orb:hover {
+  transform: scale(1.07);
+  box-shadow: 0 0 28px rgba(247, 214, 131, 0.72);
+}
+
+.strategist-orb.cooldown {
+  filter: grayscale(0.75) brightness(0.7);
+}
+
+/* ============================================================================
+   右上角青铜罗盘三层迷雾舆图 + 可折叠演武抽屉
+   ============================================================================ */
+.hud-top-right {
+  position: fixed;
+  top: 66px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.astrolabe-frame {
+  width: 196px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border-radius: 12px;
+}
+
+.compass-ring {
+  position: relative;
+  width: 174px;
+  height: 174px;
+  padding: 5px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 168, 88, 0.25) 0%, rgba(36, 28, 18, 0.9) 100%);
+  border: 2px solid var(--gold);
+  box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.85), 0 4px 16px rgba(0, 0, 0, 0.6);
+}
+
+#minimap-canvas {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  display: block;
+  cursor: crosshair;
+}
+
+.compass-dir {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  color: #f5d88e;
+  text-shadow: 0 1px 3px #000;
+  pointer-events: none;
+}
+
+.compass-dir.n { top: -2px; left: 50%; transform: translateX(-50%); }
+.compass-dir.s { bottom: -2px; left: 50%; transform: translateX(-50%); }
+.compass-dir.w { left: 1px; top: 50%; transform: translateY(-50%); }
+.compass-dir.e { right: 1px; top: 50%; transform: translateY(-50%); }
+
+.demo-drawer {
+  width: 196px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+
+/* ============================================================================
+   右下角斥候玄铁轮盘 + 五大核心卷轴入口
+   ============================================================================ */
+.hud-bottom-right {
+  position: fixed;
+  bottom: 14px;
+  right: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.scout-strip {
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.portal-dock {
+  padding: 6px 8px;
+  display: flex;
+  gap: 6px;
+}
+
+.portal-medallion {
+  width: 58px;
+  height: 54px;
+  flex-direction: column;
+  padding: 5px 4px;
+  gap: 4px;
+  font-size: 11px;
+  border-radius: 7px;
+}
+
+.portal-medallion .svg-ico {
+  width: 18px;
+  height: 18px;
+  color: var(--gold-light);
+}
+
+/* 简洁可关闭的新手战术引导胶囊 */
+.tactical-tip-pill {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 5px 14px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11.5px;
+  color: #f3e4c3;
+  background: rgba(16, 13, 10, 0.82);
+  border: 1px solid rgba(212, 168, 88, 0.36);
+  backdrop-filter: blur(8px);
+  pointer-events: auto;
+}
+
+/* ============================================================================
+   3A 沉浸式汉风丝绢弹窗系统
+   ============================================================================ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: radial-gradient(circle at 50% 45%, rgba(28, 22, 15, 0.72) 0%, rgba(6, 5, 4, 0.88) 100%);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  pointer-events: auto;
+}
+
+.modal-window {
+  position: relative;
+  z-index: 101;
+  width: min(960px, 96vw);
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 8px;
+  background: linear-gradient(180deg, rgba(24, 20, 16, 0.97) 0%, rgba(13, 11, 9, 0.99) 100%);
+  border: 1.5px solid var(--bronze-bright);
+  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 232, 175, 0.22);
+}
+
+.modal-header {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--bronze-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, rgba(168, 118, 42, 0.24) 0%, rgba(20, 16, 12, 0.72) 60%, rgba(140, 42, 32, 0.16) 100%);
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--gold-light);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 11px;
+}
+
+.sub-card {
+  background: linear-gradient(180deg, rgba(34, 28, 22, 0.88) 0%, rgba(20, 17, 13, 0.92) 100%);
+  border: 1px solid rgba(212, 168, 88, 0.28);
+  border-radius: 7px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-card.biding {
+  border-color: rgba(235, 92, 72, 0.78);
+  background: linear-gradient(180deg, rgba(72, 24, 18, 0.82) 0%, rgba(34, 13, 10, 0.92) 100%);
+}
+
+.sub-card.sworn {
+  border-color: rgba(66, 184, 141, 0.65);
+}
+
+.general-card-row {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+}
+
+.general-portrait-lg {
+  width: 68px;
+  height: 68px;
+  border-radius: 6px;
+  border: 1.5px solid var(--gold);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.general-portrait-lg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rarity-SSR {
+  color: #ffe07d;
+  background: rgba(217, 171, 84, 0.16);
+  border: 1px solid #ffd866;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.rarity-SR {
+  color: #d3a8ff;
+  background: rgba(164, 114, 230, 0.14);
+  border: 1px solid #c594ff;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.rarity-R {
+  color: #93cef2;
+  border: 1px solid #8bc6ec;
+  padding: 1px 6px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.formula-box {
+  background: rgba(10, 8, 7, 0.85);
+  border-left: 3px solid var(--gold);
+  border-top: 1px solid rgba(212, 168, 88, 0.2);
+  border-right: 1px solid rgba(212, 168, 88, 0.2);
+  border-bottom: 1px solid rgba(212, 168, 88, 0.2);
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-size: 12px;
+  color: #ead6aa;
+  line-height: 1.65;
+}
+
+.toast-item {
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(18, 15, 11, 0.94);
+  border: 1px solid var(--bronze-bright);
+  color: #fff4d8;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.72);
+  animation: slideDown 0.2s ease;
+}
+
+.toast-item.danger {
+  border-color: #ff6e5e;
+  background: rgba(74, 18, 14, 0.96);
+  color: #ffdbd6;
+}
+
+.toast-item.virtue {
+  border-color: #5ce0ad;
+  background: rgba(16, 56, 42, 0.96);
+  color: #defff1;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+input[type="range"] {
+  accent-color: #e6ba60;
+  cursor: pointer;
+}
+
+select,
+input[type="number"] {
+  background: #17130e;
+  color: #f3e6ca;
+  border: 1px solid var(--bronze-line);
+  border-radius: 5px;
+  padding: 5px 8px;
+  font-size: 12px;
+}
+
+.micro-order-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.micro-order-pair .btn-imperial {
+  min-width: 52px;
+  justify-content: center;
+  padding: 4px 8px;
+}
+
+/* ============================================================================
+   移动端横屏/竖屏全面适配（含 Android/iOS 刘海屏安全区 + 大拇指热区）
+   ============================================================================ */
+.hud-top {
+  padding-top: max(6px, env(safe-area-inset-top));
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+
+.hud-bottom-right {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  right: max(12px, env(safe-area-inset-right));
+}
+
+.hud-left-rail {
+  left: max(12px, env(safe-area-inset-left));
+}
+
+@media (max-width: 960px), (max-height: 520px) {
+  .hud-top {
+    gap: 6px;
+    height: 44px;
+    padding: max(3px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) 3px max(8px, env(safe-area-inset-left));
+    overflow-x: auto;
+    scrollbar-width: none;
+    white-space: nowrap;
+  }
+  .hud-top::-webkit-scrollbar { display: none; }
+  .hud-top * { white-space: nowrap; }
+  .dynasty-brand { flex-shrink: 0; gap: 5px; }
+  .cinnabar-seal { width: 26px; height: 26px; font-size: 14px; }
+  .res-bar { gap: 5px; flex-shrink: 0; }
+  .res-item { padding: 2px 6px; font-size: 11px; }
+  .res-rate,
+  .prestige-track,
+  #btn-new-seed,
+  #hud-truce-jump {
+    display: none !important;
+  }
+  .prestige-pill { padding: 2px 7px; flex-shrink: 0; }
+  .top-right-tools { gap: 4px; flex-shrink: 0; }
+  .top-right-tools .btn-imperial { padding: 3px 7px; font-size: 11px; }
+  .tactical-tip-pill,
+  .hud-top-right .demo-drawer {
+    display: none;
+  }
+  .hud-left-rail {
+    top: 48px;
+    bottom: 66px;
+    width: 174px;
+    gap: 4px;
+    max-height: none;
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .hud-left-rail::-webkit-scrollbar { display: none; }
+  .commander-card {
+    padding: 4px 7px;
+    gap: 6px;
+    min-height: 36px;
+    align-items: center;
+  }
+  .commander-card .portrait-frame {
+    width: 26px !important;
+    height: 26px !important;
+    flex-shrink: 0;
+  }
+  .commander-card .silk-bars,
+  .commander-card [data-f="meta"],
+  .commander-card [data-f="state"] {
+    display: none !important;
+  }
+  .commander-card .commander-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+  }
+  .commander-card .commander-top {
+    min-width: 0;
+    flex: 1;
+  }
+  .commander-card .commander-name {
+    font-size: 11px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .commander-card [data-f="soldiers"] {
+    font-size: 11px !important;
+    flex-shrink: 0;
+  }
+  .hud-top-right {
+    top: 50px;
+    right: max(8px, env(safe-area-inset-right));
+  }
+  .astrolabe-frame {
+    width: 114px;
+    padding: 5px;
+    gap: 3px;
+  }
+  .astrolabe-frame span,
+  .astrolabe-frame button {
+    white-space: nowrap;
+    font-size: 9px !important;
+  }
+  #mini-explored {
+    display: none;
+  }
+  .compass-ring {
+    width: 92px;
+    height: 92px;
+    padding: 3px;
+  }
+  #minimap-canvas {
+    width: 82px;
+    height: 82px;
+  }
+  .tactical-deck {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    left: max(8px, env(safe-area-inset-left));
+    transform: none;
+    padding: 5px 8px;
+    gap: 6px;
+  }
+  .deck-legion-meta {
+    display: none;
+  }
+  .formation-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 9.5px;
+  }
+  .strategist-orb {
+    width: 48px;
+    height: 48px;
+    font-size: 9.5px;
+  }
+  .hud-bottom-right {
+    bottom: max(8px, env(safe-area-inset-bottom));
+    right: max(8px, env(safe-area-inset-right));
+    gap: 4px;
+  }
+  .scout-strip {
+    padding: 3px 5px;
+    gap: 3px;
+  }
+  .scout-strip .btn-imperial {
+    padding: 3px 6px;
+    font-size: 10px;
+  }
+  .portal-dock {
+    padding: 4px 5px;
+    gap: 4px;
+  }
+  .portal-medallion {
+    width: 46px;
+    height: 44px;
+    font-size: 9.5px;
+  }
+  .modal-window {
+    width: 96vw;
+    max-height: 90vh;
+  }
+}
