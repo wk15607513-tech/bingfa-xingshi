@@ -27,10 +27,10 @@ jobs:
       - name: Checkout 代码仓库
         uses: actions/checkout@v4
 
-      - name: 安装 Node.js 22
+      - name: 安装 Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
 
       - name: 安装依赖并构建 3A 生产前端资源
         run: |
@@ -53,6 +53,10 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+
+      - name: 自动接受 Android SDK 许可（支持 Gradle 自动拉取编译平台）
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
 
       - name: 编译 Android Release APK 并完成通用 V2/V3 发布签名（全机型直接安装）
         env:
@@ -139,7 +143,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - run: |
           npm install --no-audit --no-fund
           npm run build
