@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       release_version:
-        description: '发布版本号（如 v1.0.0）'
+        description: '发布版本号（如 v1.1.0）'
         required: true
-        default: 'v1.0.0'
+        default: 'v1.1.0'
 
 permissions:
   contents: write
@@ -74,7 +74,7 @@ jobs:
           SIGNED_DIR="../release-artifacts"
           mkdir -p "$SIGNED_DIR"
 
-          VERSION_TAG="v1.0.0"
+          VERSION_TAG="v1.1.0"
           if [ -n "${{ github.event.inputs.release_version }}" ]; then
             VERSION_TAG="${{ github.event.inputs.release_version }}"
           elif [[ "${GITHUB_REF}" == refs/tags/* ]]; then
@@ -126,6 +126,7 @@ jobs:
             ## 《兵法·兴师》3A 秦汉立体即时沙盘战争策略手游
 
             ### 📱 手机端下载与安装（完全不依赖电脑，断网也能畅玩！）
+            - **低端安卓机专项保画质稳帧优化**：新增硬件自动分级（电影/均衡/流畅/极速四档）、懒加载半分辨率 Bloom、隔帧紧致阴影、Lambert 低耗风吹草海、分帧区块流式加载与换图零显存泄漏保护。
             1. **Android 原生手机安装包（推荐）**：直接点击下方 `BingFaXingShi-*-Android-Mobile.apk` 下载安装，已自动完成发布签名，全机型支持横屏沉浸全屏、硬件加速 WebGL 稳帧与离线游玩。
             2. **iOS / 免安装离线网页版**：打开本仓库 GitHub Pages 网址，点击「添加到主屏幕」即可全屏畅玩。
           files: |
